@@ -32,9 +32,12 @@ connected, follow [the IST skill](skills/ist/SKILL.md). Read
 
 - Before an upload, policy save, or run, name the connected environment. A
   successful test does not itself authorize the same action in production.
-- A saved configuration persists across weeks. For **every** change, show the
-  exact `preview_config_change` diff and warnings, wait for a new user reply
-  confirming that diff, then call `apply_config_change`.
+- A saved configuration persists across weeks. For **every** persistent change,
+  show the exact `preview_config_change` diff and warnings, wait for a new user
+  reply confirming that diff, then call `apply_config_change`.
+- For a one-off seasonal draft, pass `target_season` and `planning` to
+  `start_run`. Use the requested season dates with `planning.phase: "end"`.
+  [One-off Winter example](docs/EXAMPLES.md#run-one-winter-consolidation-draft)
 - A changed upload may start its own full run. Follow the returned run ID rather
   than starting a duplicate. If the request also changes config, obtain the
   confirmation and save config **before** committing that upload.

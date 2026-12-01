@@ -2,7 +2,7 @@
 
 The MCP server enforces these actions. Your agent should explain the result of
 each write and use the same run ID throughout a conversation. A shared HTN
-organization token carries all IST capabilities; configuration changes still
+organization token carries all IST capabilities. Persistent configuration changes
 require a separate, explicit user confirmation in chat.
 
 | Tool | What it does | Effect |
@@ -17,12 +17,37 @@ require a separate, explicit user confirmation in chat.
 | `search_config_options` | Finds current store, style, season, channel, or region choices. | Read |
 | `preview_config_change` | Shows an exact proposed setting/exclusion diff and warnings. | Preview only |
 | `apply_config_change` | Saves a proposal after the user confirms that exact diff. Settings persist until changed again. | Writes policy |
-| `start_run` | Queues a `full` forecast or cached-forecast `reallocate` and returns a run ID promptly. | Starts run |
+| `start_run` | Queues `full` or `reallocate` with optional `target_season` and `planning` for this run. | Starts run |
 | `get_run_status` | Reports the stage or error for one run ID. | Read |
 | `list_runs` | Lists recent run IDs and states. | Read |
 | `get_run_results` | Reads forward and historical-audit summaries for one completed run. | Read |
 | `query_plan` | Searches the complete selected transfer lines beyond the dashboard preview. | Read |
 | `download_report` | Issues a short-lived, single-use forward or audit Excel link for one run ID. | Read/download |
+
+## One-off seasonal runs
+
+Check that the connected `start_run` tool exposes `target_season` and `planning`
+before submitting a one-off seasonal run. If either is unavailable, tell the
+planner their connector cannot submit the requested override. Use
+`search_config_options` with `kind: "seasons"` to resolve the season code.
+Pass the code as `target_season` and set `planning.phase` to `early`, `mid`, or
+`end`. For `end`, include `planning.season_start` and `planning.season_end` as
+`YYYY-MM-DD` dates. The forecast service uses its defaults for omitted fields in
+the `planning` object. Read `get_config` and copy applicable settings into the
+override when the planner wants those values carried into the run.
+
+These options apply to the submitted run only. To change the phase for future
+runs, use `preview_config_change` and `apply_config_change`. Submit the phase and
+required dates as `set` operations in the same proposal.
+
+For Winter 2026 (`10590`), an `end` draft uses the latest completed sales week's
+reported sell-through. A style-colour becomes eligible at **85% or higher**.
+The Top 10 ranking uses cumulative units across sizes from week **0928**
+onward, including that week. Missing readings make the affected style-colours
+ineligible. The draft settings include a count of missing Winter readings.
+For a requested draft after a style-status-only upload, use `reallocate` when
+the upload returns no forecast run ID and a completed full run already covers
+the latest weekly sales inputs.
 
 ## Tool choices that matter
 

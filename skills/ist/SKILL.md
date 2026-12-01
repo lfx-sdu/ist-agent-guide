@@ -39,8 +39,8 @@ user's production request.
 Read the current revision with `get_config`; use `search_config_options` for
 store/style/season names. Do not guess or hard-code current identifiers.
 
-For **every** change, call `preview_config_change`, show its exact before/after
-diff and warnings, and wait for a new user reply confirming **that diff**. Only
+For **every** persistent change, call `preview_config_change` and show its exact
+before/after diff and warnings. Wait for a new user reply confirming **that diff**,
 then call `apply_config_change` with a reference to that reply. If the proposal
 expires or the revision changes, preview again and obtain fresh confirmation.
 The saved policy persists across future weeks until another confirmed change.
@@ -51,6 +51,12 @@ The saved policy persists across future weeks until another confirmed change.
   a completed full run covers the current weekly inputs. If weekly sales or
   order inputs changed, follow the upload's automatic `full` run; start `full`
   when no usable full-run cache exists.
+- For a one-off seasonal draft, check that `start_run` exposes `target_season`
+  and `planning`. Resolve the season code from live choices and pass it with
+  the planning override. An `end` run needs both season dates. These settings
+  apply to one run.
+  Check the latest completed week's style-status input for Winter consolidation.
+  [One-off seasonal runs](../../TOOLS.md#one-off-seasonal-runs)
 - `start_run` returns an ID promptly. Reuse its idempotency key on retry. A run
   can take minutes; give the user the ID and use `get_run_status` later.
 - On completion, use the **same** ID for `get_run_results`, `query_plan`, and

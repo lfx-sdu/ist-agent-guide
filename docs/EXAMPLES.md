@@ -36,6 +36,33 @@ and shows their exact before/after values and warnings. It waits for the
 planner's separate “Yes, apply those changes” before saving. The new setting
 stays active in later weeks until another confirmed change.
 
+## Run one Winter consolidation draft
+
+**Planner:** “Run one Winter 10590 consolidation draft from September 28 to
+December 31, 2026. Keep our shared phase at mid.”
+
+**Agent:** Checks `get_data_status` for the latest completed week's style-status
+input, resolves `10590` with `search_config_options`, and confirms a usable
+forecast cache. It calls `start_run` with these arguments:
+
+```json
+{
+  "mode": "reallocate",
+  "idempotency_key": "winter-10590-draft-example",
+  "target_season": "10590",
+  "planning": {
+    "phase": "end",
+    "season_start": "2026-09-28",
+    "season_end": "2026-12-31"
+  }
+}
+```
+
+The agent gives the planner the run ID and uses that ID to review the draft.
+It uses a new idempotency key for each new request and the same key for retries.
+If the latest style-status input is missing, it tells the planner why Winter
+style-colours with missing readings cannot qualify.
+
 ## Inspect and download a result
 
 **Planner:** “For run 123, why did store X receive this style? Give me the
