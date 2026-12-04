@@ -51,11 +51,14 @@ The saved policy persists across future weeks until another confirmed change.
   a completed full run covers the current weekly inputs. If weekly sales or
   order inputs changed, follow the upload's automatic `full` run; start `full`
   when no usable full-run cache exists.
+- In production, use the saved `early` or `mid` phase for the regular weekly
+  plan with Winter consolidation. Check the matching IST Style Status with
+  `get_data_status`.
+  [Winter weekly plans](../../TOOLS.md#winter-weekly-plans)
 - For a one-off seasonal draft, check that `start_run` exposes `target_season`
   and `planning`. Resolve the season code from live choices and pass it with
-  the planning override. An `end` run needs both season dates. These settings
-  apply to one run.
-  Check the latest completed week's style-status input for Winter consolidation.
+  the planning override. An `end` run is last-piece-only and needs both season
+  dates. These settings apply to one run.
   [One-off seasonal runs](../../TOOLS.md#one-off-seasonal-runs)
 - `start_run` returns an ID promptly. Reuse its idempotency key on retry. A run
   can take minutes; give the user the ID and use `get_run_status` later.

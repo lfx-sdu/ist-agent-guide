@@ -38,7 +38,11 @@ stays active in later weeks until another confirmed change.
 
 ## Run one Winter consolidation draft
 
-**Planner:** “Run one Winter 10590 consolidation draft from September 28 to
+In production, the regular `early` or `mid` weekly plan includes eligible Winter
+last-piece moves and regular transfers. The example below is for a planner who
+explicitly asks for a last-piece-only draft.
+
+**Planner:** “Run a last-piece-only draft for Winter 10590 from September 28 to
 December 31, 2026. Keep our shared phase at mid.”
 
 **Agent:** Checks `get_data_status` for the latest completed week's style-status

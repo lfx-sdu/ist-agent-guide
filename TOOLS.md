@@ -24,6 +24,19 @@ require a separate, explicit user confirmation in chat.
 | `query_plan` | Searches the complete selected transfer lines beyond the dashboard preview. | Read |
 | `download_report` | Issues a short-lived, single-use forward or audit Excel link for one run ID. | Read/download |
 
+## Winter weekly plans
+
+Production `early` and `mid` weekly plans include last-piece consolidation for
+Winter 2026 (`10590`) style-colours at **85% or higher** in the latest completed
+sales week's IST Style Status. The Top 10 ranking uses cumulative units across
+sizes from week **0928**, including that week. Missing readings make the
+affected colours ineligible for consolidation. Regular transfers still consider
+every eligible colour. Both move types share the stock and transfer limits.
+
+If a Style Status-only upload returns no run ID, use `start_run` in `reallocate`
+mode with the saved `early` or `mid` phase after a completed full run covers the
+latest sales inputs. The plan settings show the count of missing Winter readings.
+
 ## One-off seasonal runs
 
 Check that the connected `start_run` tool exposes `target_season` and `planning`
@@ -40,14 +53,8 @@ These options apply to the submitted run only. To change the phase for future
 runs, use `preview_config_change` and `apply_config_change`. Submit the phase and
 required dates as `set` operations in the same proposal.
 
-For Winter 2026 (`10590`), an `end` draft uses the latest completed sales week's
-reported sell-through. A style-colour becomes eligible at **85% or higher**.
-The Top 10 ranking uses cumulative units across sizes from week **0928**
-onward, including that week. Missing readings make the affected style-colours
-ineligible. The draft settings include a count of missing Winter readings.
-For a requested draft after a style-status-only upload, use `reallocate` when
-the upload returns no forecast run ID and a completed full run already covers
-the latest weekly sales inputs.
+An `end` draft produces last-piece moves only. Winter uses the same 85% rule
+and Top 10 ranking as the weekly plan.
 
 ## Tool choices that matter
 

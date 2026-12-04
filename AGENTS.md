@@ -35,7 +35,9 @@ connected, follow [the IST skill](skills/ist/SKILL.md). Read
 - A saved configuration persists across weeks. For **every** persistent change,
   show the exact `preview_config_change` diff and warnings, wait for a new user
   reply confirming that diff, then call `apply_config_change`.
-- For a one-off seasonal draft, pass `target_season` and `planning` to
+- In production, the `early` or `mid` weekly plan includes regular transfers
+  and qualifying Winter last-piece moves. Use the saved phase for a combined plan.
+- For a one-off last-piece-only draft, pass `target_season` and `planning` to
   `start_run`. Use the requested season dates with `planning.phase: "end"`.
   [One-off Winter example](docs/EXAMPLES.md#run-one-winter-consolidation-draft)
 - A changed upload may start its own full run. Follow the returned run ID rather
